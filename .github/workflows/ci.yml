@@ -1,6 +1,9 @@
 name: CI - Ejecutar Tests
 
 on:
+  push:
+    branches:
+      - dev
   workflow_dispatch:
 
 jobs:
@@ -29,6 +32,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-maven-
 
+      # CORRECCIÓN: Se pone la fase "test" primero para Windows
       - name: Ejecutar tests con Maven
         run: mvn test -Dspring.profiles.active=test --no-transfer-progress
 
