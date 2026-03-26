@@ -1,0 +1,47 @@
+name: CD - Generar WAR
+
+on:
+  workflow_run:
+    workflows: ["CI - Ejecutar Tests"]
+    types:
+      - completed
+
+jobs:
+  build-war:
+    name: Construir WAR para despliegue
+    # Solo ejecuta si el CI tuvo éxito
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Clonar el repositorio
+      - name: Checkout del código fuente
+        uses: actions/checkout@v4
+
+      # Paso 2: Configurar Java 21
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      # Paso 3: Caché de dependencias Maven
+      - name: Caché de dependencias Maven
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      # Paso 4: Generar el WAR sin ejecutar tests
+      - name: Generar fichero WAR
+        run: mvn package -DskipTests --no-transfer-progress
+
+      # Paso 5: Publicar WAR como artefacto descargable
+      - name: Publicar WAR como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: consultame-war
+          path: target/*.war
+          retention-days: 30

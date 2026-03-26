@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container py-4 flex-fill">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Listado de Citas</h2>
+        <a th:href="@{/citas/nuevo}" class="btn btn-primary">Nueva Cita</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Doctor</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${citas}">
+            <td th:text="${c.paciente}"></td>
+            <td th:text="${c.doctor.nombre}"></td>
+            <td th:text="${c.fecha}"></td>
+            <td th:text="${c.hora}"></td>
+            <td>
+                <a th:href="@{/citas/eliminar/{id}(id=${c.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+
+</body>
+</html>

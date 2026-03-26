@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container py-4 flex-fill">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Listado de Doctores</h2>
+        <a th:href="@{/doctores/nuevo}" class="btn btn-primary">Nuevo Doctor</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+            <th>Consultorio</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${doctores}">
+            <td th:text="${d.nombre}"></td>
+            <td th:text="${d.especialidad}"></td>
+            <td th:text="${d.consultorio}"></td>
+            <td>
+                <a th:href="@{/doctores/editar/{id}(id=${d.id})}" class="btn btn-warning btn-sm">Editar</a>
+                <a th:href="@{/doctores/eliminar/{id}(id=${d.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+
+</body>
+</html>

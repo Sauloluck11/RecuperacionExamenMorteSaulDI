@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container py-4 flex-fill">
+
+    <h2 class="text-center mb-4">📊 Informes</h2>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header text-center">Consultorios</div>
+                <div class="card-body text-center">
+                    <div style="max-width: 400px; margin:auto;">
+                        <canvas id="consultorioChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header text-center">Especialidades</div>
+                <div class="card-body text-center">
+                    <div style="max-width: 400px; margin:auto;">
+                        <canvas id="especialidadChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+
+let consultorios = /*[[${doctoresPorConsultorio}]]*/ [];
+let especialidades = /*[[${doctoresPorEspecialidad}]]*/ [];
+
+new Chart(document.getElementById("consultorioChart"), {
+    type: 'polarArea',
+    data: {
+        labels: consultorios.map(c => c.consultorio),
+        datasets: [{
+            data: consultorios.map(c => c.cantidad)
+        }]
+    }
+});
+
+new Chart(document.getElementById("especialidadChart"), {
+    type: 'pie',
+    data: {
+        labels: especialidades.map(e => e.especialidad),
+        datasets: [{
+            data: especialidades.map(e => e.cantidad)
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
